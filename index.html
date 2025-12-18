@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Verification</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER SECTION --- */
+        .header-nav {
+            width: 100%;
+            background-color: white;
+            padding: 12px 20px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            z-index: 20;
+        }
+
+        .header-logo img {
+            height: 40px; 
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        .menu-icon {
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* --- MAIN CONTENT --- */
+        .page-title {
+            color: #00c853; 
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            margin-top: 10px;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        /* Card Container */
+        .card {
+            background-color: white;
+            width: 95%; 
+            max-width: 450px;
+            border-radius: 25px;
+            /* Reduced padding to maximize internal space for text */
+            padding: 25px 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 30px; 
+            z-index: 10;
+        }
+
+        .verified-text {
+            color: #008000; 
+            font-size: 2rem;
+            font-weight: 800; 
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- TABLE STYLING WITH FLUID TYPOGRAPHY --- */
+        .details-table {
+            width: 100%;
+            border-collapse: separate; 
+            border-spacing: 0;
+            margin-bottom: 20px;
+            
+            /* 
+               FLUID FONT SIZE LOGIC:
+               - Minimum size: 10px (prevents it from becoming unreadable)
+               - Preferred size: 3.5% of the viewport width (scales with screen)
+               - Maximum size: 14px (stops it from getting huge on desktop)
+            */
+            font-size: clamp(10px, 3.5vw, 14px); 
+            
+            border: 1px solid #ececec; 
+            border-radius: 12px; 
+            overflow: hidden; 
+        }
+
+        .details-table td {
+            /* Padding also scales slightly using em units relative to font size */
+            padding: 1em 0.8em; 
+            text-align: left;
+            vertical-align: middle;
+            border-bottom: 1px solid #ececec;
+            white-space: nowrap; /* Forces single line */
+        }
+
+        .details-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Label Column (Left) */
+        .details-table td:first-child {
+            font-weight: 800; 
+            color: #222;
+            width: 1%; /* Shrink wrap */
+            padding-right: 15px; 
+        }
+
+        /* Value Column (Right) */
+        .details-table td:last-child {
+            color: #5696c2; 
+            font-weight: 500;
+        }
+        
+        .date-val {
+            color: #444 !important;
+        }
+
+        /* --- BUTTONS --- */
+        .section-header {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #000;
+            margin: 10px 0 10px 0;
+            text-align: center;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px; 
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            background-color: #4caf50; 
+            color: white;
+            border: none;
+            padding: 12px 0; 
+            border-radius: 6px; 
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: #43a047;
+        }
+
+        .btn-task {
+            flex: 1; 
+        }
+
+        .btn-download {
+            width: 100%; 
+            margin-top: 5px;
+        }
+
+        /* --- FOOTER SECTION --- */
+        .footer {
+            background-color: white; 
+            width: 100%;
+            padding: 25px 0 35px 0; 
+            text-align: center;
+            margin-top: auto; 
+            border-top-left-radius: 35px;
+            border-top-right-radius: 35px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.03);
+            position: relative;
+            z-index: 5;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        .footer-logo img {
+            height: 45px; 
+            object-fit: contain;
+            display: block;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-circle {
+            width: 45px;
+            height: 45px;
+            background-color: #8bc34a; 
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+        
+        .social-circle:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mobile specific adjustments for very small screens */
+        @media (max-width: 350px) {
+            .card {
+                padding: 20px 8px; /* Less padding on tiny screens */
+            }
+            .details-table td {
+                padding-right: 5px; /* Less gap on tiny screens */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Ribbon -->
+    <div class="header-nav">
+        <div class="header-logo">
+            <img src="webheadder.png.png" alt="Logo">
+        </div>
+        <i class="fa-solid fa-bars menu-icon"></i>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="page-title">
+        Certificate<br>Verification
+    </h1>
+
+    <!-- Card Container -->
+    <div class="card">
+        <h2 class="verified-text">Verified!</h2>
+
+        <!-- Table -->
+        <table class="details-table">
+            <tr>
+                <td>Certificate Number</td>
+                <td>PL/2025/JUN14/619</td>
+            </tr>
+            <tr>
+                <td>Name</td>
+                <td>Hritabrata Ghosh</td>
+            </tr>
+            <tr>
+                <td>Domain</td>
+                <td>Cybersecurity</td>
+            </tr>
+            <tr>
+                <td>Institute</td>
+                <td>Narula Institute of Technology</td>
+            </tr>
+            <tr>
+                <td>Start Date</td>
+                <td class="date-val">30/6/25</td>
+            </tr>
+            <tr>
+                <td>End Date</td>
+                <td class="date-val">30/7/25</td>
+            </tr>
+        </table>
+
+        <!-- Task Links -->
+        <div class="section-header">Task Links</div>
+        <div class="btn-group">
+            <button class="btn btn-task">Task 1</button>
+            <button class="btn btn-task">Task 2</button>
+        </div>
+
+        <!-- Download Certificate -->
+        <div class="section-header">Download Certificate</div>
+        <button class="btn btn-download">Download Certificate</button>
+    </div>
+
+    <!-- Footer Ribbon -->
+    <div class="footer">
+        <div class="footer-logo">
+            <img src="webheadder.png.png" alt="Logo">
+        </div>
+        <div class="social-icons">
+            <a href="#" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-circle"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+    </div>
+
+</body>
+</html>
