@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificate Verification</title>
+    <title>Certificate Verification - Pinnacle Labs</title>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Poppins -->
@@ -71,7 +71,6 @@
             width: 95%; 
             max-width: 450px;
             border-radius: 25px;
-            /* Reduced padding to maximize internal space for text */
             padding: 25px 12px; 
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
             display: flex;
@@ -89,48 +88,37 @@
             letter-spacing: -0.5px;
         }
 
-        /* --- TABLE STYLING WITH FLUID TYPOGRAPHY --- */
+        /* --- TABLE STYLING --- */
         .details-table {
             width: 100%;
             border-collapse: separate; 
             border-spacing: 0;
             margin-bottom: 20px;
-            
-            /* 
-               FLUID FONT SIZE LOGIC:
-               - Minimum size: 10px (prevents it from becoming unreadable)
-               - Preferred size: 3.5% of the viewport width (scales with screen)
-               - Maximum size: 14px (stops it from getting huge on desktop)
-            */
-            font-size: clamp(10px, 3.5vw, 14px); 
-            
+            font-size: clamp(11px, 3.5vw, 14px); 
             border: 1px solid #ececec; 
             border-radius: 12px; 
             overflow: hidden; 
         }
 
         .details-table td {
-            /* Padding also scales slightly using em units relative to font size */
             padding: 1em 0.8em; 
             text-align: left;
             vertical-align: middle;
             border-bottom: 1px solid #ececec;
-            white-space: nowrap; /* Forces single line */
+            white-space: nowrap; 
         }
 
         .details-table tr:last-child td {
             border-bottom: none;
         }
 
-        /* Label Column (Left) */
         .details-table td:first-child {
             font-weight: 800; 
             color: #222;
-            width: 1%; /* Shrink wrap */
+            width: 1%;
             padding-right: 15px; 
         }
 
-        /* Value Column (Right) */
         .details-table td:last-child {
             color: #5696c2; 
             font-weight: 500;
@@ -157,6 +145,7 @@
             margin-bottom: 10px;
         }
 
+        /* Improved Button Styling - applied directly to <a> tags */
         .btn {
             background-color: #4caf50; 
             color: white;
@@ -167,14 +156,21 @@
             font-size: 0.95rem;
             cursor: pointer;
             text-decoration: none;
-            display: inline-block;
-            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s, transform 0.1s;
             box-shadow: 0 2px 5px rgba(76, 175, 80, 0.3);
             text-align: center;
         }
 
         .btn:hover {
             background-color: #43a047;
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
         }
 
         .btn-task {
@@ -184,6 +180,11 @@
         .btn-download {
             width: 100%; 
             margin-top: 5px;
+            background-color: #333; /* Darker color for main download action */
+        }
+        
+        .btn-download:hover {
+            background-color: #000;
         }
 
         /* --- FOOTER SECTION --- */
@@ -235,16 +236,12 @@
         
         .social-circle:hover {
             transform: scale(1.05);
+            background-color: #7cb342;
         }
 
-        /* Mobile specific adjustments for very small screens */
         @media (max-width: 350px) {
-            .card {
-                padding: 20px 8px; /* Less padding on tiny screens */
-            }
-            .details-table td {
-                padding-right: 5px; /* Less gap on tiny screens */
-            }
+            .card { padding: 20px 8px; }
+            .details-table td { padding-right: 5px; }
         }
     </style>
 </head>
@@ -253,7 +250,8 @@
     <!-- Header Ribbon -->
     <div class="header-nav">
         <div class="header-logo">
-            <img src="webheadder.png.png" alt="Logo">
+            <!-- Ensure this file exists in your folder -->
+            <img src="webheadder.png.png" alt="Pinnacle Labs Logo">
         </div>
         <i class="fa-solid fa-bars menu-icon"></i>
     </div>
@@ -270,7 +268,7 @@
         <!-- Table -->
         <table class="details-table">
             <tr>
-                <td>Certificate Number</td>
+                <td>Certificate No.</td>
                 <td>PL/2025/JUN14/619</td>
             </tr>
             <tr>
@@ -296,29 +294,29 @@
         </table>
 
         <!-- Task Links -->
-        <div class="section-header">Task Links</div>
-<div class="btn-group">
-    <a href="https://github.com/Hritabrataghosh/Text-Encryptor" target="_blank">
-        <button class="btn btn-task">Task 1</button>
-    </a>
-    <a href="https://github.com/Hritabrataghosh/Password-analyzer" target="_blank">
-        <button class="btn btn-task">Task 2</button>
-    </a>
-</div>
-
+        <div class="section-header">Project Links</div>
+        <div class="btn-group">
+            <a href="https://github.com/Hritabrataghosh/Text-Encryptor" target="_blank" class="btn btn-task">
+                Task 1
+            </a>
+            <a href="https://github.com/Hritabrataghosh/Password-analyzer" target="_blank" class="btn btn-task">
+                Task 2
+            </a>
+        </div>
 
         <!-- Download Certificate -->
-        <div class="section-header">Download Certificate</div>
+        <div class="section-header">Certificate Actions</div>
+        <a href="https://drive.google.com/uc?export=download&id=1Wl8UD4d-fgURVr9P7myWWNRzCJW4suWv" class="btn btn-download">
+            Download Certificate
+        </a>
 
-<a href="https://drive.google.com/uc?export=download&id=1Wl8UD4d-fgURVr9P7myWWNRzCJW4suWv">
-    <button class="btn btn-download">Download Certificate</button>
-</a>
-
+    </div> <!-- Closing the Card Div Properly -->
 
     <!-- Footer Ribbon -->
     <div class="footer">
         <div class="footer-logo">
-            <img src="webheadder.png.png" alt="Logo">
+            <!-- Ensure this file exists in your folder -->
+            <img src="webheadder.png.png" alt="Footer Logo">
         </div>
         <div class="social-icons">
             <a href="#" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
@@ -328,5 +326,4 @@
     </div>
 
 </body>
-
 </html>
